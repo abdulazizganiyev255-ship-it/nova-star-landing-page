@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>NovaStars — Telegram Stars 15 soniyada | 1 ★ = 230 so'm</title>
+  <meta name="description" content="Telegram Stars'ni Humo karta orqali  15–30 soniyada avtomatik oling. 1 Star = 230 so'm." />
+  <meta name="theme-color" content="#050608" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="NovaStars — Telegram Stars Do'koni" />
+  <meta property="og:description" content="1 Star = 230 so'm. Humo karta orqali  15–30 soniyada avtomatik tushadi." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts & Allowed CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050608',
+            elevated: '#111319',
+            surface: '#181B24',
+            gold: {
+              DEFAULT: '#F5B841',
+              light: '#FFD67B',
+              dark: '#C98A1A',
+            },
+            humo: '#38BDF8',
+            emerald: {
+              accent: '#4ADE80',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #050608;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Obsidian + Gold Grid Background */
+    .bg-obsidian-grid {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 184, 65, 0.16), transparent 65%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Apple Liquid Glass Card */
+    .liquid-glass {
+      background: linear-gradient(165deg, rgba(24, 27, 36, 0.82) 0%, rgba(12, 14, 19, 0.90) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 214, 123, 0.14),
+        0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .liquid-glass-subtle {
+      background: rgba(17, 19, 25, 0.65);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Gold CTA Button with subtle specular sheen */
+    .btn-gold {
+      background: linear-gradient(135deg, #FFD67B 0%, #F5B841 55%, #E09B1F 100%);
+      color: #050608;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 28px -6px rgba(245, 184, 65, 0.45);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.05);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 14px 34px -6px rgba(245, 184, 65, 0.6);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.985);
+    }
+
+    /* Package chip active state */
+    .pkg-chip {
+      background: rgba(24, 27, 36, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.18s ease;
+    }
+
+    .pkg-chip:hover {
+      border-color: rgba(245, 184, 65, 0.4);
+      background: rgba(30, 34, 46, 0.82);
+    }
+
+    .pkg-chip.active {
+      background: linear-gradient(160deg, rgba(245, 184, 65, 0.18) 0%, rgba(245, 184, 65, 0.06) 100%);
+      border-color: #F5B841;
+      box-shadow: 0 0 0 1px rgba(245, 184, 65, 0.25), 0 10px 22px -8px rgba(245, 184, 65, 0.3);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].star-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F5B841 var(--slider-pct, 10%), rgba(255, 255, 255, 0.1) var(--slider-pct, 10%));
+      outline: none;
+    }
+
+    input[type="range"].star-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFD67B, #F5B841);
+      border: 2px solid #050608;
+      box-shadow: 0 0 14px rgba(245, 184, 65, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].star-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].star-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFD67B, #F5B841);
+      border: 2px solid #050608;
+      box-shadow: 0 0 14px rgba(245, 184, 65, 0.65);
+      cursor: pointer;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide number input arrows */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-grid min-h-screen selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-obsidian/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 shadow-[0_0_20px_rgba(245,184,65,0.2)]">
+          <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base font-bold tracking-tight text-white">NovaStars</span>
+          <span class="block text-[11px] font-medium text-[#8E95A8]">@NovaStars_uz_Bot</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        </span>
+        <span class="tabular-nums">1 ★ = 230 so'm</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-2xl px-4 pb-28 pt-5 sm:px-6 sm:pb-16 sm:pt-8">
+
+    <!-- Hero Headline -->
+    <section class="text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold-light">
+        <i data-lucide="zap" class="h-3.5 w-3.5 text-gold"></i>
+        <span>To'g'ridan-to'g'ri narx · 24/7 Avtomatik</span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Telegram Stars'ni
+        <span class="bg-gradient-to-r from-gold-light via-gold to-amber-500 bg-clip-text text-transparent">
+          15 soniyada oling
+        </span>
+      </h1>
+
+      <p class="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-[#9BA3B8] sm:text-base">
+        Humo karta orqali <strong class="font-semibold text-white">qulay to‘lov</strong> orqali to'lang. Visa, Mastercard yoki TON hamyon shart emas.
+      </p>
+    </section>
+
+    <!-- Primary Conversion Card: Interactive Stars Calculator -->
+    <section aria-label="Telegram Stars kalkulyatori" class="liquid-glass mt-6 rounded-3xl p-4 sm:p-6">
+
+      <!-- Mode Toggle: O'zimga vs Do'stimga -->
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#8E95A8]">Kimga olasiz?</span>
+        <div class="inline-flex rounded-xl border border-white/[0.08] bg-obsidian/70 p-1">
+          <button type="button" id="mode-self" onclick="setRecipientMode('self')"
+            class="rounded-lg bg-gold/15 px-3 py-1.5 text-xs font-semibold text-gold-light transition">
+            O'zimga
+          </button>
+          <button type="button" id="mode-gift" onclick="setRecipientMode('gift')"
+            class="rounded-lg px-3 py-1.5 text-xs font-medium text-[#8E95A8] transition hover:text-white">
+            Do'stimga sovg'a
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Package Grid -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-[#9BA3B8]">Tayyor paketni tanlang</span>
+          <span class="tabular-nums text-xs font-semibold text-gold">1 Star = 230 so'm</span>
+        </div>
+
+        <div class="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3" id="package-grid">
+          <button type="button" data-stars="50" onclick="selectPackage(50)" class="pkg-chip rounded-2xl p-3 text-left">
+            <div class="flex items-center justify-between">
+              <span class="tabular-nums text-sm font-bold text-white">50 ★</span>
+              <span class="text-[10px] font-medium text-[#8E95A8]">Start</span>
+            </div>
+            <div class="tabular-nums mt-1 text-xs font-semibold text-gold-light">11 500 so'm</div>
+          </button>
+
+          <button type="button" data-stars="100" onclick="selectPackage(100)" class="pkg-chip active relative rounded-2xl p-3 text-left">
+            <div class="flex items-center justify-between">
+              <span class="tabular-nums text-sm font-bold text-white">100 ★</span>
+              <span class="rounded-full bg-gold px-2 py-0.5 text-[10px] font-extrabold uppercase text-obsidian">TOP</span>
+            </div>
+            <div class="tabular-nums mt-1 text-xs font-semibold text-gold-light">23 000 so'm</div>
+          </button>
+
+          <button type="button" data-stars="200" onclick="selectPackage(200)" class="pkg-chip rounded-2xl p-3 text-left">
+            <div class="flex items-center justify-between">
+              <span class="tabular-nums text-sm font-bold text-white">200 ★</span>
+            </div>
+            <div class="tabular-nums mt-1 text-xs font-semibold text-gold-light">46 000 so'm</div>
+          </button>
+
+          <button type="button" data-stars="500" onclick="selectPackage(500)" class="pkg-chip rounded-2xl p-3 text-left">
+            <div class="flex items-center justify-between">
+              <span class="tabular-nums text-sm font-bold text-white">500 ★</span>
+              <span class="text-[10px] font-medium text-emerald-400">Ommabop</span>
+            </div>
+            <div class="tabular-nums mt-1 text-xs font-semibold text-gold-light">115 000 so'm</div>
+          </button>
+
+          <button type="button" data-stars="1000" onclick="selectPackage(1000)" class="pkg-chip col-span-2 rounded-2xl p-3 text-left sm:col-span-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="tabular-nums text-sm font-bold text-white">1 000 ★</span>
+                <span class="ml-2 text-xs text-[#8E95A8]">Kanallar va sovg'alar uchun</span>
+              </div>
+              <span class="tabular-nums text-sm font-bold text-gold-light">230 000 so'm</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Stars Input & Slider -->
+      <div class="mt-4 rounded-2xl border border-white/[0.07] bg-obsidian/65 p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-3">
+          <label for="custom-stars-input" class="text-xs font-medium text-[#9BA3B8]">
+            Yoki istalgan miqdorni kiriting <span class="text-[#6B7280]">(50 – 50 000)</span>
+          </label>
+          <div class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-surface px-2.5 py-1.5 focus-within:border-gold/60">
+            <input
+              id="custom-stars-input"
+              type="number"
+              min="50"
+              max="50000"
+              step="1"
+              value="100"
+              aria-label="Stars miqdori"
+              class="tabular-nums w-20 bg-transparent text-right text-sm font-bold text-white outline-none"
+            />
+            <span class="text-xs font-bold text-gold">★</span>
+          </div>
+        </div>
+
+        <input
+          id="stars-slider"
+          type="range"
+          min="50"
+          max="5000"
+          step="10"
+          value="100"
+          aria-label="Stars slayderi"
+          class="star-slider mt-3.5 w-full"
+        />
+
+        <!-- Live Price & Savings Comparison -->
+        <div class="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-white/[0.06] pt-3.5">
+          <div>
+            <span class="block text-[11px] font-medium text-[#8E95A8]">Paket narxi</span>
+            <div class="tabular-nums mt-0.5 text-2xl font-extrabold tracking-tight text-white" id="display-uzs">
+              23 000 so'm
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <!-- Primary CTA Button -->
+      <div class="mt-4">
+        <a
+          id="primary-cta"
+          href="https://t.me/NovaStars_uz_Bot?start=web_100"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="handleBotRedirect(event)"
+          class="btn-gold flex w-full items-center justify-center gap-2.5 rounded-2xl px-5 py-4 text-base font-extrabold tracking-tight"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          <span id="cta-label">Telegramda olish — 23 000 so'm</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-[#8E95A8]">
+          <span class="inline-flex items-center gap-1">
+            <i data-lucide="credit-card" class="h-3.5 w-3.5 text-humo"></i>
+            Humo karta orqali
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <i data-lucide="shield-check" class="h-3.5 w-3.5 text-emerald-400"></i>
+            Parol so'ralmaydi
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <i data-lucide="clock" class="h-3.5 w-3.5 text-gold"></i>
+            15–30 soniyada tushadi
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Automated Process -->
+    <section class="mt-8" aria-labelledby="how-it-works">
+      <h2 id="how-it-works" class="text-center text-lg font-bold tracking-tight text-white sm:text-xl">
+        Qanday ishlaydi? <span class="text-gold">3 oddiy qadam</span>
+      </h2>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <div class="liquid-glass-subtle rounded-2xl p-4">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gold/15 text-xs font-extrabold text-gold">01</div>
+          <h3 class="mt-3 text-sm font-bold text-white">@username kiriting</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#9BA3B8]">
+            Botda o'zingizning yoki do'stingizning Telegram <span class="text-white">@username</span> manzilini va miqdorni tanlaysiz.
+          </p>
+        </div>
+
+        <div class="liquid-glass-subtle rounded-2xl p-4">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-humo/15 text-xs font-extrabold text-humo">02</div>
+          <h3 class="mt-3 text-sm font-bold text-white">Humo orqali to'lang</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#9BA3B8]">
+            5 daqiqalik noyob summa beriladi. Aniq summani o'tkazganingizdan so'ng tizim avtomatik tasdiqlaydi.
+          </p>
+        </div>
+
+        <div class="liquid-glass-subtle rounded-2xl p-4">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-400/15 text-xs font-extrabold text-emerald-400">03</div>
+          <h3 class="mt-3 text-sm font-bold text-white">15–30 soniyada tushadi</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[#9BA3B8]">
+            Tizim to'lovni avtomatik tasdiqlab, Fragment API orqali Stars'ni hisobingizga yuboradi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="mt-8" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-lg font-bold tracking-tight text-white">Ko'p so'raladigan savollar</h2>
+
+      <div class="mt-3 space-y-2.5">
+        <details class="liquid-glass-subtle group rounded-2xl p-4" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white">
+            <span>Akkauntimga kirish yoki parol kerak bo'ladimi?</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-[#8E95A8] transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#9BA3B8]">
+            Yo'q. Stars yuborish uchun faqat Telegram <strong class="text-white">@username</strong> manzilingiz kifoya. Parol yoki SMS kod hech qachon so'ralmaydi.
+          </p>
+        </details>
+
+        <details class="liquid-glass-subtle group rounded-2xl p-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white">
+            <span>5 daqiqalik noyob summa nima uchun beriladi?</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-[#8E95A8] transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#9BA3B8]">
+            Avtomatik tizim sizning to'lovingizni boshqalarnikidan adashtirmasdan darhol tanishi uchun buyurtma summasiga kichik farq qo'shiladi. Aniq summa tasdiqlangandan so'ng Stars yuboriladi.
+          </p>
+        </details>
+
+        <details class="liquid-glass-subtle group rounded-2xl p-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white">
+            <span>Do'stimga yoki kanalga sovg'a qilsam bo'ladimi?</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-[#8E95A8] transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#9BA3B8]">
+            Ha! Bot ichida qabul qiluvchi sifatida istalgan do'stingizning <strong class="text-white">@username</strong> manzilini kiritishingiz mumkin.
+          </p>
+        </details>
+
+        <details class="liquid-glass-subtle group rounded-2xl p-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white">
+            <span>To'lovda muammo chiqsa kimga yozaman?</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-[#8E95A8] transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-2.5 text-xs leading-relaxed text-[#9BA3B8]">
+            24/7 texnik yordam xizmatimiz — <a href="https://t.me/NovaStarsSupport" target="_blank" rel="noopener noreferrer" class="font-semibold text-gold underline decoration-gold/40 underline-offset-2">@NovaStarsSupport</a> ga yozsangiz, darhol yordam beramiz.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 border-t border-white/[0.06] pt-6 text-center text-xs text-[#8E95A8]">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://t.me/NovaStars_uz_Bot" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-gold">
+          Bot: @NovaStars_uz_Bot
+        </a>
+        <span>•</span>
+        <a href="https://t.me/NovaStarsSupport" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-gold">
+          Yordam 24/7: @NovaStarsSupport
+        </a>
+      </div>
+      <p class="mt-2 text-[11px] text-[#6B7280]">NovaStars — Telegram Stars avtomatik do'koni. 1 ★ = 230 so'm.</p>
+    </footer>
+  </main>
+
+  <!-- Sticky Mobile Bottom CTA -->
+  <div id="sticky-bar" class="fixed inset-x-0 bottom-0 z-30 translate-y-full border-t border-white/10 bg-obsidian/90 px-4 py-3 backdrop-blur-xl transition-transform duration-200 sm:hidden">
+    <a
+      id="sticky-cta"
+      href="https://t.me/NovaStars_uz_Bot?start=web_100"
+      target="_blank"
+      rel="noopener noreferrer"
+      onclick="handleBotRedirect(event)"
+      class="btn-gold flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold"
+    >
+      <span id="sticky-cta-label">Telegramda olish — 23 000 so'm</span>
+      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </a>
+  </div>
+
+  <!-- Pixel / Deep-Link Toast Notification -->
+  <div id="redirect-toast" class="pointer-events-none fixed left-1/2 top-16 z-50 -translate-x-1/2 translate-y-2 rounded-full border border-gold/35 bg-elevated/95 px-4 py-2 text-xs font-semibold text-gold-light opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200">
+    Telegram botga yo'naltirilmoqda...
+  </div>
+
+  <script>
+    // =========================================================================
+    // SOZLAMALAR (Deploy qilishdan oldin Meta Pixel ID ni shu yerga qo'ying)
+    // =========================================================================
+    const META_PIXEL_ID = 'YOUR_PIXEL_ID_HERE';
+    const BOT_USERNAME = 'NovaStars_uz_Bot';
+    const PRICE_PER_STAR = 230; // 1 Star = 230 so'm
+
+
+    let selectedStars = 100;
+    let recipientMode = 'self';
+
+    // =========================================================================
+    // META PIXEL & UTM / FBCLID TRACKING
+    // =========================================================================
+    function initMetaPixel() {
+      if (!META_PIXEL_ID || META_PIXEL_ID === 'YOUR_PIXEL_ID_HERE') return;
+
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+
+      window.fbq('init', META_PIXEL_ID);
+      window.fbq('track', 'PageView');
+    }
+
+    function trackMetaEvent(eventName, params) {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', eventName, params);
+      }
+    }
+
+    function captureAttributionParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fbclid = params.get('fbclid');
+        const utmSource = params.get('utm_source');
+        if (fbclid) localStorage.setItem('ns_fbclid', fbclid);
+        if (utmSource) localStorage.setItem('ns_utm_source', utmSource);
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // =========================================================================
+    // PRICING & UI STATE
+    // =========================================================================
+    function formatUZS(amount) {
+      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    }
+
+    function buildBotDeepLink(stars) {
+      const modeTag = recipientMode === 'gift' ? 'gift' : 'web';
+      return `https://t.me/${BOT_USERNAME}?start=${modeTag}_${stars}`;
+    }
+
+    function updateUI(stars) {
+      const clamped = Math.max(50, Math.min(50000, Math.round(stars || 50)));
+      selectedStars = clamped;
+
+      const totalUzs = clamped * PRICE_PER_STAR;
+
+
+      // Update numbers
+      document.getElementById('display-uzs').textContent = formatUZS(totalUzs);
+
+
+
+      // Update CTA labels & hrefs
+      const modePrefix = recipientMode === 'gift' ? "Sovg'a qilish" : "Telegramda olish";
+      const labelText = `${modePrefix} — ${formatUZS(totalUzs)}`;
+      const deepLink = buildBotDeepLink(clamped);
+
+      document.getElementById('cta-label').textContent = labelText;
+      document.getElementById('sticky-cta-label').textContent = labelText;
+      document.getElementById('primary-cta').href = deepLink;
+      document.getElementById('sticky-cta').href = deepLink;
+
+      // Update slider visual fill (clamped to slider max 5000)
+      const sliderEl = document.getElementById('stars-slider');
+      const sliderVal = Math.min(5000, clamped);
+      sliderEl.value = sliderVal;
+      const pct = ((sliderVal - 50) / (5000 - 50)) * 100;
+      sliderEl.style.setProperty('--slider-pct', `${Math.max(0, Math.min(100, pct))}%`);
+
+      // Highlight matching preset chip
+      document.querySelectorAll('#package-grid .pkg-chip').forEach((chip) => {
+        const chipStars = Number(chip.getAttribute('data-stars'));
+        chip.classList.toggle('active', chipStars === clamped);
+      });
+    }
+
+    function selectPackage(stars) {
+      document.getElementById('custom-stars-input').value = stars;
+      updateUI(stars);
+    }
+
+    function setRecipientMode(mode) {
+      recipientMode = mode;
+      const selfBtn = document.getElementById('mode-self');
+      const giftBtn = document.getElementById('mode-gift');
+
+      if (mode === 'self') {
+        selfBtn.className = 'rounded-lg bg-gold/15 px-3 py-1.5 text-xs font-semibold text-gold-light transition';
+        giftBtn.className = 'rounded-lg px-3 py-1.5 text-xs font-medium text-[#8E95A8] transition hover:text-white';
+      } else {
+        giftBtn.className = 'rounded-lg bg-gold/15 px-3 py-1.5 text-xs font-semibold text-gold-light transition';
+        selfBtn.className = 'rounded-lg px-3 py-1.5 text-xs font-medium text-[#8E95A8] transition hover:text-white';
+      }
+      updateUI(selectedStars);
+    }
+
+    function handleBotRedirect() {
+      const totalUzs = selectedStars * PRICE_PER_STAR;
+      trackMetaEvent('InitiateCheckout', {
+        value: totalUzs,
+        currency: 'UZS',
+        content_name: `${selectedStars} Telegram Stars`,
+        num_items: selectedStars,
+      });
+      trackMetaEvent('Lead', {
+        value: totalUzs,
+        currency: 'UZS',
+        content_name: `${selectedStars} Telegram Stars`,
+      });
+
+      const toast = document.getElementById('redirect-toast');
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      captureAttributionParams();
+      initMetaPixel();
+      updateUI(100);
+
+      const inputEl = document.getElementById('custom-stars-input');
+      const sliderEl = document.getElementById('stars-slider');
+
+      inputEl.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val)) {
+          updateUI(val);
+        }
+      });
+
+      inputEl.addEventListener('blur', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const fixed = Number.isNaN(val) ? 50 : Math.max(50, Math.min(50000, val));
+        e.target.value = fixed;
+        updateUI(fixed);
+      });
+
+      sliderEl.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        inputEl.value = val;
+        updateUI(val);
+      });
+
+      // Show sticky mobile CTA after scrolling past primary CTA
+      const stickyBar = document.getElementById('sticky-bar');
+      const primaryCta = document.getElementById('primary-cta');
+      if (stickyBar && primaryCta && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                stickyBar.classList.add('translate-y-full');
+              } else {
+                stickyBar.classList.remove('translate-y-full');
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(primaryCta);
+      }
+    });
+  </script>
+</body>
+</html>
